@@ -71,8 +71,8 @@ if (n >= 262144) {
   let letters = 0;
   let words = 0;
   for (let s = 0; s < 3; s++) {
-    const start = s === 0 ? 0 : s === 1 ? (n >> 1) - 8192 : n - 16384;
-    const m = buf.toString('latin1', start, start + 16384).match(/[a-z]+/g);
+    const start = s === 0 ? 0 : s === 1 ? (n >> 1) - 2048 : n - 4096;
+    const m = buf.toString('latin1', start, start + 4096).match(/[a-z]+/g);
     if (m) {
       words += m.length;
       for (let j = 0; j < m.length; j++) letters += m[j].length;
@@ -91,7 +91,7 @@ if (longWords) {
   for (const [w, c] of map) offer(w, c);
 } else {
   let cap = 1024;
-  while (cap < n / 24 && cap < 524288) cap <<= 1;
+  while (cap < n / 48 && cap < 524288) cap <<= 1;
   let mask = cap - 1;
   let limit = (cap * 0.7) | 0;
   let los = new Int32Array(cap);
